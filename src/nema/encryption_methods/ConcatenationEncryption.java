@@ -38,15 +38,8 @@ public class ConcatenationEncryption implements Encryptable {
        }
 
 
-       /** @return a new stateless instance (no shared singleton) */
-       public static ConcatenationEncryption getInstance(int d1 , int d2) {
-              return new ConcatenationEncryption(d1 , d2);
-       }
-
-
-       /** @return a new stateless instance with equal split sizes */
-       public static ConcatenationEncryption getInstance(int d) {
-              return new ConcatenationEncryption(d , d);
+       public ConcatenationEncryption(int digitsNo) {
+              this(digitsNo , digitsNo);
        }
 
 

@@ -2,22 +2,16 @@ package nema;
 
 /**
  * @author EMAM
- * @version 2.0.0
+ * @version 1.2.0
  */
 public interface Encryptable {
+    /** Number of hex digits per byte. */
+    int LETTER_SIZE = 4;   // rename to HEX_DIGITS_PER_BYTE if you prefer
+    /** Bits per byte. */
+    int BYTE_SIZE = 8;
+    /** Default key length in hex digits. */
+    int KEY_SIZE = 12;
 
-    static final int LETTER_SIZE = 4;
-    static final int BYTE_SIZE = 8;
-    static final int KEY_SIZE = 12;
-
-    public abstract byte[] encrypt(byte[] message);
-
-    public abstract byte[] decrypt(byte[] hexMessage);
-
-//    default void checkValidation(String hexMessage) {
-//        if (hexMessage.replaceAll("[0-9a-fA-F]+", "").length() > 0) {
-//            throw new HexFormatError();
-//        }
-//    }
-
+    byte[] encrypt(byte[] message);
+    byte[] decrypt(byte[] hexMessage);
 }

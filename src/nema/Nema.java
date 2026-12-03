@@ -17,6 +17,8 @@ import nema.encryption_methods.XorEncryption;
  */
 public class Nema {
 
+       private static final java.security.SecureRandom RNG = new java.security.SecureRandom();
+
        private final NemaEncryption encryption;
 
 
@@ -81,17 +83,31 @@ public class Nema {
        }
 
 
+       /**
+        Returns a single hex digit (0-9a-f) chosen uniformly.
+
+        @param unused retained for signature compatibility; always 16
+
+        @return one lowercase hex character
+        */
        private static String generateLetter(int base) {
-              return Integer.toString((int) (Math.random() * base) , base);
+              return Integer.toHexString(RNG.nextInt(base));
        }
 
 
-       private static String generateKey(int length , int base) {
-              String key = "";
+       /**
+        Returns a key of {@code length} hex digits.
+
+        @param length number of hex digits
+
+        @return lowercase hex string
+        */
+       private static String generateKey(int length, int base) {
+              StringBuilder sb = new StringBuilder(length);
               for ( int i = 0 ; i < length ; i++ ) {
-                     key += generateLetter(base);
+                     sb.append(generateLetter(base));
               }
-              return key.toLowerCase();
+              return sb.toString();
        }
 
 
@@ -107,7 +123,7 @@ public class Nema {
        static class Encryption {
 
               private static byte[] mergeKeys(byte[] key1 , byte[] key2) {
-                     return XorEncryption.getInstance(key1).encrypt(key2);
+                     return new XorEncryption(key1).encrypt(key2);
               }
 
 

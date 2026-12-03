@@ -26,15 +26,6 @@ public class XorEncryption implements Encryptable {
 
 
        /**
-        @param key * @return a new stateless XorEncryption for the given key
-
-        @return */
-       public static XorEncryption getInstance(byte[] key) {
-              return new XorEncryption(key);
-       }
-
-
-       /**
         XORs each message byte with key[i % key.length].
 
         @param message bytes to encrypt/decrypt

@@ -12,38 +12,14 @@ public class SwitchEncryption implements Encryptable {
        private static final int DEFAULT_DIGITS_TO_SWITCH = 4;
        private int digitsToSwitch;
 
-       private static SwitchEncryption instance;
 
-
-       public static SwitchEncryption getInstance() {
-              if ( instance == null ) {
-                     instance = new SwitchEncryption();
-              }
-              if ( instance.digitsToSwitch != DEFAULT_DIGITS_TO_SWITCH ) {
-                     instance = new SwitchEncryption();
-              }
-              return instance;
+       public SwitchEncryption() {
+              this(DEFAULT_DIGITS_TO_SWITCH);
        }
 
 
-       public static SwitchEncryption getInstance(int digitsToSwitch) {
-              if ( instance == null ) {
-                     instance = new SwitchEncryption(digitsToSwitch);
-              }
-              if ( instance.digitsToSwitch != digitsToSwitch ) {
-                     instance = new SwitchEncryption(digitsToSwitch);
-              }
-              return instance;
-       }
-
-
-       private SwitchEncryption(int digitsToSwitch) {
+       public SwitchEncryption(int digitsToSwitch) {
               this.digitsToSwitch = digitsToSwitch;
-       }
-
-
-       private SwitchEncryption() {
-              this.digitsToSwitch = DEFAULT_DIGITS_TO_SWITCH;
        }
 
 

@@ -1,58 +1,69 @@
 package nema;
 
-import nema.Nema.Functions;
 import nema.encryption_methods.Compressable;
 
 /**
- * @author EMAM
- * @version 2.0.0
+ @author EMAM
+ @version 2.0.0
  */
-class NemaEncryption implements Encryptable, Compressable {
+/**
+ Applies/removes the configured encryption layers. Each layer is selected
+ by one hex digit of the function key; encryption applies layers left to
+ right, decryption applies them in reverse order.
+ */
+class NemaEncryption implements Encryptable , Compressable {
 
-    // private static final String CONVERTION_KEY = "cd5";
+       private final boolean compress;
+       private final String functionKey;   // store hex directly
+       private final byte[] publicKey;
 
-    private final boolean compress;
-    private final byte[] functionKey;
-    private final byte[] publicKey;
 
-    public NemaEncryption(byte[] functionKey, byte[] publicKey, boolean compress) {
-        this.functionKey = functionKey;
-        this.publicKey = publicKey;
-        this.compress = compress;
-    }
+       /**
+        @param functionKey hex string selecting layers (one layer per digit)
+        @param publicKey key bytes passed to each layer
+        @param compress whether to compress before encrypting
+        */
+       public NemaEncryption(String functionKey , byte[] publicKey , boolean compress) {
+              this.functionKey = functionKey;
+              this.publicKey = publicKey;
+              this.compress = compress;
+       }
 
-    public NemaEncryption(byte[] functionKey, byte[] publicKey) {
-        this(functionKey, publicKey, false);
-    }
 
-    @Override
-    public byte[] decrypt(byte[] message) {
-        String functionKey = Functions.bytesToHex(this.functionKey);
+       /**
+        Decrypts by applying layers in reverse order, then decompressing.
 
-        for (int i = functionKey.length() - 1; i >= 0; i--) {
-            Encryptable e = NemaMethodsProvider.provide("" + functionKey.charAt(i), publicKey);
-            message = e.decrypt(message);
-        }
+        @param message ciphertext
 
-        if (compress) {
-            message = decompress(message);
-        }
-        return message;
-    }
+        @return plaintext
+        */
+       @Override
+       public byte[] decrypt(byte[] message) {
+              for ( int i = functionKey.length() - 1 ; i >= 0 ; i-- ) {
+                     message = NemaMethodsProvider.provide("" + functionKey.charAt(i) , publicKey)
+                             .decrypt(message);
+              }
+              return compress ? decompress(message) : message;
+       }
 
-    @Override
-    public byte[] encrypt(byte[] message) {
-        String functionKey = Functions.bytesToHex(this.functionKey);
 
-        if (compress) {
-            message = compress(message);
-        }
+       /**
+        Compresses (if enabled), then applies layers left to right.
 
-        for (int i = 0; i < functionKey.length(); i++) {
-            Encryptable e = NemaMethodsProvider.provide("" + functionKey.charAt(i), publicKey);
-            message = e.encrypt(message);
-        }
-        return message;
-    }
+        @param message plaintext
+
+        @return ciphertext
+        */
+       @Override
+       public byte[] encrypt(byte[] message) {
+              if ( compress ) {
+                     message = compress(message);
+              }
+              for ( int i = 0 ; i < functionKey.length() ; i++ ) {
+                     message = NemaMethodsProvider.provide("" + functionKey.charAt(i) , publicKey)
+                             .encrypt(message);
+              }
+              return message;
+       }
 
 }

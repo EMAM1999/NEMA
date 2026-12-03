@@ -13,20 +13,10 @@ public class MerrorEncryption implements Encryptable {
 
        private final int partSize;
 
-       private static MerrorEncryption instance;
 
-
-       public static MerrorEncryption getInstance(byte[] key) {
-              int no = MINIMUM_PART_SIZE + key[1] / 4;
-              if ( instance == null || instance.partSize != no ) {
-                     instance = new MerrorEncryption(no);
-              }
-              return instance;
-       }
-
-
-       private MerrorEncryption(int bitsNo) {
-              this.partSize = bitsNo;
+       public MerrorEncryption(byte[] key) {
+              int num = MINIMUM_PART_SIZE + key[1] / 4;
+              this.partSize = num;
        }
 
 

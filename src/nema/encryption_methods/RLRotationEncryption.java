@@ -9,36 +9,19 @@ import nema.Nema;
  */
 public class RLRotationEncryption implements Encryptable {
 
-       private static final byte MINIMUM_PART_SIZE = 4;
-       private static final byte MINIMUM_ROTATION_TIMES = 2;
-
-       public static RLRotationEncryption instance;
-
-
-       public static RLRotationEncryption getInstance(byte[] key) {
-//              String key = Nema.Functions.bytesToHex(k);
-
-              boolean isRight = 0 == (key[0] >> 3 & 0b01); // k[1]
-              int partSize = MINIMUM_PART_SIZE + key[1]; // k[4:7]
-              int rotationTimes = MINIMUM_ROTATION_TIMES + key[2]; // k[8:11]
-
-              if ( instance == null ) {
-                     instance = new RLRotationEncryption(partSize , rotationTimes , isRight);
-              }
-              if ( instance.isRight != isRight
-                      || instance.partSize != partSize
-                      || instance.rotationTimes != rotationTimes ) {
-                     instance = new RLRotationEncryption(partSize , rotationTimes , isRight);
-              }
-              return instance;
-       }
-
        private final int partSize;
        private final int rotationTimes;
        private final boolean isRight;
 
+       private static final byte MINIMUM_PART_SIZE = 4;
+       private static final byte MINIMUM_ROTATION_TIMES = 2;
 
-       public RLRotationEncryption(int partSize , int rotationTimes , boolean isRight) {
+
+       public RLRotationEncryption(byte[] key) {
+              boolean isRight = 0 == (key[0] >> 3 & 0b01); // k[1]
+              int partSize = MINIMUM_PART_SIZE + key[1]; // k[4:7]
+              int rotationTimes = MINIMUM_ROTATION_TIMES + key[2]; // k[8:11]
+
               this.partSize = partSize;
               this.rotationTimes = rotationTimes;
               this.isRight = isRight;
@@ -109,15 +92,20 @@ public class RLRotationEncryption implements Encryptable {
        }
 
 
-       private String rotateRight(String string , int times) {
-              if ( string.length() < 2 ) {
-                     return string;
+       /**
+        Rotates {@code s} right by {@code times} characters.
+
+        @param s the string
+        @param times non-negative rotation count
+
+        @return rotated string
+        */
+       private static String rotateRight(String s , int times) {
+              if ( s.length() < 2 ) {
+                     return s;
               }
-              if ( times <= 0 ) {
-                     return string;
-              }
-              string = string.charAt(string.length() - 1) + string.substring(0 , string.length() - 1);
-              return rotateRight(string , times - 1);
+              int k = times % s.length();
+              return s.substring(s.length() - k) + s.substring(0 , s.length() - k);
        }
 
 

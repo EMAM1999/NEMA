@@ -1,5 +1,6 @@
 package nema;
 
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import nema.encryption_methods.BitsArrangementEncryption;
@@ -17,13 +18,8 @@ import nema.encryption_methods.XorEncryption;
  */
 class NemaMethodsProvider {
 
-       public static final byte[] CONSTANT_8 = {
-              0xf , 0xc , 0x2 , 0xb , 0x3 , 0x7 , 0xd , 0x6
-       };
-       public static final byte[] CONSTANT_16 = {
-              0xd , 0x0 , 0x4 , 0x8 , 0x9 , 0xe , 0xf , 0x2 ,
-              0x7 , 0x3 , 0x6 , 0x2 , 0x1 , 0x5 , 0xa , 0xc
-       };
+       public static final byte[] CONSTANT_8 = "fc2b37d6".getBytes(StandardCharsets.US_ASCII);
+       public static final byte[] CONSTANT_16 ="d0489ef2736215ac".getBytes(StandardCharsets.US_ASCII);       
        public static final byte[] CONSTANT_32 = {
               0xf , 0x8 , 0x9 , 0x3 , 0xc , 0x0 , 0x8 , 0xe ,
               0x4 , 0xf , 0x1 , 0xb , 0x6 , 0xd , 0x1 , 0xc ,
@@ -46,16 +42,16 @@ class NemaMethodsProvider {
 
 
        static {
-              PROVIDINGS_MAP.put("default" , (key) -> XorEncryption.getInstance(CONSTANT_8));
-              PROVIDINGS_MAP.put("0" , (key) -> XorEncryption.getInstance(CONSTANT_16));
-              PROVIDINGS_MAP.put("1" , (key) -> XorEncryption.getInstance(key));
-              PROVIDINGS_MAP.put("2" , (key) -> SwitchEncryption.getInstance(4));
-              PROVIDINGS_MAP.put("3" , (key) -> MatrixInverseEncryption.getInstance());
+              PROVIDINGS_MAP.put("default" , (key) -> new XorEncryption(CONSTANT_8));
+              PROVIDINGS_MAP.put("0" , (key) -> new XorEncryption(CONSTANT_16));
+              PROVIDINGS_MAP.put("1" , (key) -> new XorEncryption(key));
+              PROVIDINGS_MAP.put("2" , (key) -> new SwitchEncryption(4));
+              PROVIDINGS_MAP.put("3" , (key) -> new MatrixInverseEncryption());
               PROVIDINGS_MAP.put("4" , (key) -> new MoveEncryption());
-              PROVIDINGS_MAP.put("5" , (key) -> ComplementEncryption.getInstance());
-              PROVIDINGS_MAP.put("6" , (key) -> RLRotationEncryption.getInstance(key));
-              PROVIDINGS_MAP.put("7" , (key) -> MerrorEncryption.getInstance(key));
-              PROVIDINGS_MAP.put("8" , (key) -> BitsArrangementEncryption.getInstance());
+              PROVIDINGS_MAP.put("5" , (key) -> new ComplementEncryption());
+              PROVIDINGS_MAP.put("6" , (key) -> new RLRotationEncryption(key));
+              PROVIDINGS_MAP.put("7" , (key) -> new MerrorEncryption(key));
+              PROVIDINGS_MAP.put("8" , (key) -> new BitsArrangementEncryption());
               // PROVIDINGS_MAP.put("8" , (key) -> ConcatenationEncryption.getInstance(1));
        }
 

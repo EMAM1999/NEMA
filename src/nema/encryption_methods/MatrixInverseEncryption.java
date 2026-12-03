@@ -9,21 +9,6 @@ import nema.Nema;
  */
 public class MatrixInverseEncryption implements Encryptable {
 
-       private static MatrixInverseEncryption instance;
-
-
-       public static MatrixInverseEncryption getInstance() {
-              if ( instance == null ) {
-                     instance = new MatrixInverseEncryption();
-              }
-              return instance;
-       }
-
-
-       private MatrixInverseEncryption() {
-       }
-
-
        @Override
        public byte[] decrypt(byte[] hexMessage) {
               System.out.println(getClass().getName());
