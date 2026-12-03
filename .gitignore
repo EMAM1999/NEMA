@@ -8,6 +8,8 @@ lib/*/
 
 *.pdf
 *.docx
+*.txt
+*.bin
 
 # custom junk
 .DS_Store
