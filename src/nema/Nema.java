@@ -5,6 +5,7 @@
  */
 package nema;
 
+import java.nio.charset.StandardCharsets;
 import nema.encryption_methods.XorEncryption;
 
 /**
@@ -36,17 +37,31 @@ public class Nema {
        }
 
 
+       /**
+        Encrypts a UTF-8 string and returns the ciphertext as lowercase hex.
+
+        @param str plaintext; must not be null
+
+        @return hex-encoded ciphertext
+        */
        public String encrypt(String str) {
-              byte[] message = Functions.stringToBytes(str);
-              byte[] encryptedMessage = encryption.encrypt(message);
-              return Functions.bytesToString(encryptedMessage);
+              byte[] message = str.getBytes(StandardCharsets.UTF_8);
+              byte[] encrypted = encryption.encrypt(message);
+              return Functions.bytesToHex(encrypted);
        }
 
 
+       /**
+        Decrypts a hex-encoded ciphertext and returns the UTF-8 plaintext.
+
+        @param hexMessage hex-encoded ciphertext from {@link #encrypt(String)}
+
+        @return plaintext
+        */
        public String decrypt(String hexMessage) {
               byte[] message = Functions.hexToBytes(hexMessage);
-              byte[] decryptedMessage = encryption.decrypt(message);
-              return Functions.bytesToHex(decryptedMessage);
+              byte[] decrypted = encryption.decrypt(message);
+              return new String(decrypted , StandardCharsets.UTF_8);
        }
 
 

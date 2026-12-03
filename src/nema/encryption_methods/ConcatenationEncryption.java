@@ -1,7 +1,7 @@
 package nema.encryption_methods;
 
+import java.util.Arrays;
 import nema.Encryptable;
-import nema.Nema;
 
 /**
  @author EMAM
@@ -19,121 +19,115 @@ public class ConcatenationEncryption implements Encryptable {
         first string
         */
        private int digetsNo2;
-       /**
-        an instance of the class
-        */
-       private static ConcatenationEncryption instance;
 
 
        /**
-        initialize an instance of the class with constructor
-        {@link #ConcatenationEncryption(int, int) (int, int)} if the
-        {@link #instance instance} attribute is null or the inputs are not the
-        same as {@link #digetsNo1 number1}, {@link #digetsNo1 number2}
+        Interleaves the first {@code digitsNo1} elements of the first half with
+        the first {@code digitsNo2} of the second half, recursively.
+        Construct one per call; instances are stateless and thread-safe.
 
-        @param digetsNo1
-        @param digetsNo2
-
-        @return an instance of the class
+        @param digitsNo1 number of units taken from the first half per round
+        @param digitsNo2 number of units taken from the second half per round
         */
-       public static ConcatenationEncryption getInstance(int digetsNo1 , int digetsNo2) {
-              if ( instance == null ) {
-                     instance = new ConcatenationEncryption(digetsNo1 , digetsNo2);
+       public ConcatenationEncryption(int digitsNo1 , int digitsNo2) {
+              if ( digitsNo1 <= 0 || digitsNo2 <= 0 ) {
+                     throw new IllegalArgumentException("digits must be positive");
               }
-              if ( instance.digetsNo1 != digetsNo1 || instance.digetsNo2 != digetsNo2 ) {
-                     instance = new ConcatenationEncryption(digetsNo1 , digetsNo2);
-              }
-              return instance;
+              this.digetsNo1 = digitsNo1;
+              this.digetsNo2 = digitsNo2;
+       }
+
+
+       /** @return a new stateless instance (no shared singleton) */
+       public static ConcatenationEncryption getInstance(int d1 , int d2) {
+              return new ConcatenationEncryption(d1 , d2);
+       }
+
+
+       /** @return a new stateless instance with equal split sizes */
+       public static ConcatenationEncryption getInstance(int d) {
+              return new ConcatenationEncryption(d , d);
        }
 
 
        /**
-        initialize an instance of the class with constructor
-        {@link #ConcatenationEncryption(int) (int)} if the
-        {@link #instance instance} attribute is null or the input are not the
-        same as {@link #digetsNo1 number1}, {@link #digetsNo1 number2}
+        Splits {@code message} in half and interleaves the two halves.
 
-        @param digetsNo
+        @param message bytes to encrypt
 
-        @return an instance of the class
-        */
-       public static ConcatenationEncryption getInstance(int digetsNo) {
-              if ( instance == null ) {
-                     instance = new ConcatenationEncryption(digetsNo);
-              }
-              if ( instance.digetsNo1 != digetsNo || instance.digetsNo2 != digetsNo ) {
-                     instance = new ConcatenationEncryption(digetsNo);
-              }
-              return instance;
-       }
-
-
-       /**
-
-        @param digetsNo
-        */
-       public ConcatenationEncryption(int digetsNo) {
-              this(digetsNo , digetsNo);
-       }
-
-
-       /**
-
-        @param digetsNo1
-        @param digetsNo2
-        */
-       public ConcatenationEncryption(int digetsNo1 , int digetsNo2) {
-              this.digetsNo1 = digetsNo1;
-              this.digetsNo2 = digetsNo2;
-       }
-
-
-       /**
-
-        @param hexMessage
-
-        @return hex message after decryption
-        */
-       @Override
-       public byte[] decrypt(byte[] hexMessage) {
-              System.out.println(getClass().getName());
-              // TODO
-              throw new UnsupportedOperationException("Not supported yet."); // To change body of generated methods, choose
-              // Tools | Templates.
-       }
-
-
-       /**
-        * @param message
-
-        @return hex message after encryption
+        @return interleaved bytes
         */
        @Override
        public byte[] encrypt(byte[] message) {
-              System.out.println(getClass().getName());
-              String hexMessage = Nema.Functions.bytesToHex(message);
-
-//              checkValidation(hexMessage);
-              String encryptedMessage = "";
-              // seperate the message into two strings
-              String firstHalf = hexMessage.substring(0 , hexMessage.length() / 2);
-              String secondHalf = hexMessage.substring(hexMessage.length() / 2);
-
-              encryptedMessage = concatenateStrings(firstHalf , secondHalf);
-              return Nema.Functions.hexToBytes(encryptedMessage);
+              int half = message.length / 2;
+              byte[] a = Arrays.copyOfRange(message , 0 , half);
+              byte[] b = Arrays.copyOfRange(message , half , message.length);
+              return interleave(a , b , digetsNo1 , digetsNo2);
        }
 
 
-       private String concatenateStrings(String s1 , String s2) {
-              if ( s1.length() < this.digetsNo1
-                      || s2.length() < this.digetsNo2 ) {
-                     return s1 + s2;
-              } else {
-                     String part1 = s1.substring(0 , this.digetsNo1);
-                     String part2 = s2.substring(0 , this.digetsNo2);
-                     return part1 + part2
-                             + concatenateStrings(s1.substring(this.digetsNo1) , s2.substring(this.digetsNo2));
+       /**
+        Exact inverse of {@link #encrypt(byte[])}; de-interleaves the halves and
+        rejoins them.
+
+        @param hexMessage ciphertext from {@link #encrypt(byte[])}
+
+        @return original bytes
+        */
+       @Override
+       public byte[] decrypt(byte[] hexMessage) {
+              int total = hexMessage.length;
+              // Reconstruct the split point: encrypt took `half` from a and
+              // (total - half) from b, so a has floor(total/2) elements.
+              int half = total / 2;
+              byte[] a = new byte[half];
+              byte[] b = new byte[total - half];
+              int ai = 0, bi = 0, src = 0;
+              while ( src < total ) {
+                     int takeA = Math.min(digetsNo1 , half - ai);
+                     int takeB = Math.min(digetsNo2 , (total - half) - bi);
+                     for ( int i = 0 ; i < takeA ; i++ ) {
+                            a[ai++] = hexMessage[src++];
+                     }
+                     for ( int i = 0 ; i < takeB ; i++ ) {
+                            b[bi++] = hexMessage[src++];
+                     }
+                     if ( takeA == 0 && takeB == 0 ) {
+                            break;
+                     }
               }
+              byte[] out = new byte[total];
+              System.arraycopy(a , 0 , out , 0 , a.length);
+              System.arraycopy(b , 0 , out , a.length , b.length);
+              return out;
+       }
+
+
+       /**
+        Interleaves {@code a} and {@code b} in chunks of {@code d1}/{@code d2},
+        padding with the shorter array's remaining tail.
+
+        @param a first half
+        @param b second half
+        @param d1 chunk size taken from a
+        @param d2 chunk size taken from b
+
+        @return interleaved array of length a.length + b.length
+        */
+       private static byte[] interleave(byte[] a , byte[] b , int d1 , int d2) {
+              byte[] out = new byte[a.length + b.length];
+              int ai = 0, bi = 0, pos = 0;
+              while ( ai < a.length || bi < b.length ) {
+                     int takeA = Math.min(d1 , a.length - ai);
+                     for ( int i = 0 ; i < takeA ; i++ ) {
+                            out[pos++] = a[ai++];
+                     }
+                     int takeB = Math.min(d2 , b.length - bi);
+                     for ( int i = 0 ; i < takeB ; i++ ) {
+                            out[pos++] = b[bi++];
+                     }
+              }
+              return out;
        }
 
 }

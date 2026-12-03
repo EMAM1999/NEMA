@@ -51,7 +51,7 @@ class NemaMethodsProvider {
               PROVIDINGS_MAP.put("1" , (key) -> XorEncryption.getInstance(key));
               PROVIDINGS_MAP.put("2" , (key) -> SwitchEncryption.getInstance(4));
               PROVIDINGS_MAP.put("3" , (key) -> MatrixInverseEncryption.getInstance());
-              PROVIDINGS_MAP.put("4" , (key) -> MoveEncryption.getInstance());
+              PROVIDINGS_MAP.put("4" , (key) -> new MoveEncryption());
               PROVIDINGS_MAP.put("5" , (key) -> ComplementEncryption.getInstance());
               PROVIDINGS_MAP.put("6" , (key) -> RLRotationEncryption.getInstance(key));
               PROVIDINGS_MAP.put("7" , (key) -> MerrorEncryption.getInstance(key));
