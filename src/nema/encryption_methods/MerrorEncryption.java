@@ -44,11 +44,7 @@ public class MerrorEncryption implements Encryptable {
 
 
        private String merror(String str) {
-              String reversed = "";
-              for ( int i = 0 ; i < str.length() ; i++ ) {
-                     reversed = str.charAt(i) + reversed;
-              }
-              return reversed;
+              return new StringBuilder(str).reverse().toString();
        }
 
 }

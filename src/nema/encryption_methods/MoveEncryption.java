@@ -14,7 +14,7 @@ import nema.Encryptable;
  */
 public class MoveEncryption implements Encryptable {
 
-       public static final String MOVING_KEY = "94637d52a1f0c8e";
+       public static final String MOVING_KEY = "946b37d52a1f0c8e";
 
        private static final byte[] HEX = "0123456789abcdef".getBytes(StandardCharsets.US_ASCII);
        private final byte[] encryptTable = new byte[128];

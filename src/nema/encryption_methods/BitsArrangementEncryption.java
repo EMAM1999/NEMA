@@ -8,17 +8,6 @@ import nema.Encryptable;
  */
 public class BitsArrangementEncryption implements Encryptable {
 
-       private static BitsArrangementEncryption instance;
-
-
-       public static BitsArrangementEncryption getInstance() {
-              if ( instance == null ) {
-                     instance = new BitsArrangementEncryption();
-              }
-              return instance;
-       }
-
-
        /**
         Applies a fixed 8-bit permutation to every byte of the input.
         Bit 7 of the output comes from bit (7 - perm[0]) of the input, etc.

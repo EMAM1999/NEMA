@@ -25,7 +25,6 @@ public class ComplementEncryption implements Encryptable {
         */
        @Override
        public byte[] encrypt(byte[] message) {
-              System.out.println(getClass().getName());
               return new XorEncryption(COMPLEMENT_VALUE).encrypt(message);
        }
 
@@ -40,7 +39,6 @@ public class ComplementEncryption implements Encryptable {
         */
        @Override
        public byte[] decrypt(byte[] hexMessage) {
-              System.out.println(getClass().getName());
               return new XorEncryption(COMPLEMENT_VALUE).decrypt(hexMessage);
        }
 

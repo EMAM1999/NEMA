@@ -19,7 +19,7 @@ public class SwitchEncryption implements Encryptable {
 
 
        public SwitchEncryption(int digitsToSwitch) {
-              this.digitsToSwitch = digitsToSwitch;
+              this.digitsToSwitch = Math.max(DEFAULT_DIGITS_TO_SWITCH, digitsToSwitch);
        }
 
 

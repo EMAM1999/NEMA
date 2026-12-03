@@ -1,5 +1,6 @@
 
 // import nema.Nema;
+import java.nio.charset.StandardCharsets;
 import nema.Nema;
 import static nema.Nema.Functions.*;
 import nema.encryption_methods.Compressable;
@@ -11,10 +12,10 @@ import nema.encryption_methods.Compressable;
 public class Test implements Compressable {
 
        public static void main(String[] args) {
-              String k1 = Nema.generateFunctionsKey();
-              String k2 = Nema.generateKey();
-              String k3 = Nema.generateKey();
-              String k4 = Nema.generateKey();
+              byte[] k1 = Nema.generateFunctionsKey().getBytes(StandardCharsets.UTF_8);
+              byte[] k2 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
+              byte[] k3 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
+              byte[] k4 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
               Nema nema = new Nema(true , k1 , k2 , k3 , k4);
               String message = "TOP SECRET PA$sw0rd";
               String encryptMessage = nema.encrypt(message);

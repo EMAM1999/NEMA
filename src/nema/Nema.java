@@ -22,20 +22,18 @@ public class Nema {
        private final NemaEncryption encryption;
 
 
-       public Nema(String functionKey , String key , String... keys) {
+       public Nema(String functionKey , String key) {
+              this(false , functionKey.getBytes(StandardCharsets.UTF_8) , key.getBytes(StandardCharsets.UTF_8));
+       }
+
+
+       public Nema(byte[] functionKey , byte[] key , byte[]... keys) {
               this(false , functionKey , key , keys);
        }
 
 
-       public Nema(boolean compress , String functionKey , String key , String... keys) {
-              byte[] fk = Functions.hexToBytes(functionKey);
-
-              byte[] k = Functions.hexToBytes(key);
-              byte[][] ks = new byte[keys.length][key.length()];
-              for ( int i = 0 ; i < ks.length ; i++ ) {
-                     ks[i] = Functions.hexToBytes(keys[i]);
-              }
-              this.encryption = new NemaEncryption(fk , Encryption.createPublicKey(k , ks) , compress);
+       public Nema(boolean compress , byte[] functionKey , byte[] key , byte[]... keys) {
+              this.encryption = new NemaEncryption(functionKey , Encryption.createPublicKey(key , keys) , compress);
        }
 
 
@@ -102,7 +100,7 @@ public class Nema {
 
         @return lowercase hex string
         */
-       private static String generateKey(int length, int base) {
+       private static String generateKey(int length , int base) {
               StringBuilder sb = new StringBuilder(length);
               for ( int i = 0 ; i < length ; i++ ) {
                      sb.append(generateLetter(base));
@@ -117,7 +115,7 @@ public class Nema {
 
 
        public static String generateKey() {
-              return generateKey(Encryptable.KEY_SIZE / Encryptable.LETTER_SIZE);
+              return generateKey(Encryptable.KEY_SIZE);
        }
 
        static class Encryption {
@@ -149,13 +147,53 @@ public class Nema {
 
        public static class Functions {
 
+              /**
+               Converts a lowercase/uppercase hex string to bytes, two hex digits per byte.
+               The input length must be even.
+
+               @param str hex string (e.g. "deadbeef")
+
+               @return byte array
+
+               @throws IllegalArgumentException if length is odd or contains non-hex chars
+               */
               public static byte[] hexToBytes(String str) {
-                     return stringToBytes(hexToLetters(str));
+                     if ( str == null ) {
+                            return null;
+                     }
+                     if ( (str.length() & 1) != 0 ) {
+                            throw new IllegalArgumentException("hex length must be even: " + str.length());
+                     }
+                     byte[] out = new byte[str.length() / 2];
+                     for ( int i = 0 ; i < out.length ; i++ ) {
+                            int hi = Character.digit(str.charAt(2 * i) , 16);
+                            int lo = Character.digit(str.charAt(2 * i + 1) , 16);
+                            if ( hi < 0 || lo < 0 ) {
+                                   throw new IllegalArgumentException("non-hex char in: " + str);
+                            }
+                            out[i] = (byte) ((hi << 4) | lo);
+                     }
+                     return out;
               }
 
 
+              /**
+               Converts bytes to a lowercase hex string, two hex digits per byte.
+
+               @param nums bytes
+
+               @return lowercase hex string ("" for empty input)
+               */
               public static String bytesToHex(byte[] nums) {
-                     return lettersToHex(bytesToString(nums) , true);
+                     if ( nums == null ) {
+                            return null;
+                     }
+                     StringBuilder sb = new StringBuilder(nums.length * 2);
+                     for ( byte b : nums ) {
+                            sb.append(Character.forDigit((b >> 4) & 0xF , 16));
+                            sb.append(Character.forDigit(b & 0xF , 16));
+                     }
+                     return sb.toString();
               }
 
 

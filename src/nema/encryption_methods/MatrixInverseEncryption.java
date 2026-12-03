@@ -11,14 +11,12 @@ public class MatrixInverseEncryption implements Encryptable {
 
        @Override
        public byte[] decrypt(byte[] hexMessage) {
-              System.out.println(getClass().getName());
               return encrypt(hexMessage);
        }
 
 
        @Override
        public byte[] encrypt(byte[] message) {
-              System.out.println(getClass().getName());
               String hexMessage = Nema.Functions.bytesToHex(message);
 
 //              checkValidation(hexMessage);

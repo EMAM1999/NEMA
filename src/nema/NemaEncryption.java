@@ -14,7 +14,7 @@ import nema.encryption_methods.Compressable;
 class NemaEncryption implements Encryptable , Compressable {
 
        private final boolean compress;
-       private final String functionKey;   // store hex directly
+       private final byte[] functionKey;   // store hex directly
        private final byte[] publicKey;
 
 
@@ -23,7 +23,7 @@ class NemaEncryption implements Encryptable , Compressable {
         @param publicKey key bytes passed to each layer
         @param compress whether to compress before encrypting
         */
-       public NemaEncryption(String functionKey , byte[] publicKey , boolean compress) {
+       public NemaEncryption(byte[] functionKey , byte[] publicKey , boolean compress) {
               this.functionKey = functionKey;
               this.publicKey = publicKey;
               this.compress = compress;
@@ -39,8 +39,8 @@ class NemaEncryption implements Encryptable , Compressable {
         */
        @Override
        public byte[] decrypt(byte[] message) {
-              for ( int i = functionKey.length() - 1 ; i >= 0 ; i-- ) {
-                     message = NemaMethodsProvider.provide("" + functionKey.charAt(i) , publicKey)
+              for ( int i = functionKey.length - 1 ; i >= 0 ; i-- ) {
+                     message = NemaMethodsProvider.provide("" + Integer.toHexString(functionKey[i]) , publicKey)
                              .decrypt(message);
               }
               return compress ? decompress(message) : message;
@@ -59,8 +59,8 @@ class NemaEncryption implements Encryptable , Compressable {
               if ( compress ) {
                      message = compress(message);
               }
-              for ( int i = 0 ; i < functionKey.length() ; i++ ) {
-                     message = NemaMethodsProvider.provide("" + functionKey.charAt(i) , publicKey)
+              for ( int i = 0 ; i < functionKey.length ; i++ ) {
+                     message = NemaMethodsProvider.provide("" + Integer.toHexString(functionKey[i]) , publicKey)
                              .encrypt(message);
               }
               return message;

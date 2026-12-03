@@ -19,8 +19,8 @@ public class RLRotationEncryption implements Encryptable {
 
        public RLRotationEncryption(byte[] key) {
               boolean isRight = 0 == (key[0] >> 3 & 0b01); // k[1]
-              int partSize = MINIMUM_PART_SIZE + key[1]; // k[4:7]
-              int rotationTimes = MINIMUM_ROTATION_TIMES + key[2]; // k[8:11]
+              int partSize = Math.max(MINIMUM_PART_SIZE , key[1]); // k[4:7]
+              int rotationTimes = Math.max(MINIMUM_ROTATION_TIMES ,key[2]); // k[8:11]
 
               this.partSize = partSize;
               this.rotationTimes = rotationTimes;
