@@ -1,7 +1,5 @@
 
 // import nema.Nema;
-import java.nio.charset.StandardCharsets;
-import nema.Nema;
 import static nema.Nema.Functions.*;
 import nema.encryption_methods.Compressable;
 
@@ -12,22 +10,19 @@ import nema.encryption_methods.Compressable;
 public class Test implements Compressable {
 
        public static void main(String[] args) {
-              byte[] k1 = Nema.generateFunctionsKey().getBytes(StandardCharsets.UTF_8);
-              byte[] k2 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
-              byte[] k3 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
-              byte[] k4 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
-              Nema nema = new Nema(true , k1 , k2 , k3 , k4);
-              String message = "TOP SECRET PA$sw0rd";
-              String encryptMessage = nema.encrypt(message);
-              String decryptMessage = nema.decrypt(encryptMessage);
-              System.out.println(message);
-              System.out.println(encryptMessage);
-              System.out.println(decryptMessage);
+//              byte[] k1 = Nema.generateFunctionsKey().getBytes(StandardCharsets.UTF_8);
+//              byte[] k2 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
+//              byte[] k3 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
+//              byte[] k4 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
+//              Nema nema = new Nema(true , k1 , k2 , k3 , k4);
+//              String message = "TOP SECRET PA$sw0rd";
+//              String encryptMessage = nema.encrypt(message);
+//              String decryptMessage = nema.decrypt(encryptMessage);
+//              System.out.println(message);
+//              System.out.println(encryptMessage);
+//              System.out.println(decryptMessage);
 
-              printArray(stringToBytes("P@$sw0rd!"));
-              printArray(new Test().compress(stringToBytes("P@$sw0rd!")));
-              System.out.println(bytesToString(stringToBytes("P@$sw0rd!")));
-//              testCompress(repeatString("mohamed" , 10_000));
+              testCompress(repeatString("Top Secret To Be Shown" , 1));
        }
 
 
