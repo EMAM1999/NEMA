@@ -15,14 +15,33 @@ public class Test implements Compressable {
 //              byte[] k3 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
 //              byte[] k4 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
 //              Nema nema = new Nema(true , k1 , k2 , k3 , k4);
-//              String message = "TOP SECRET PA$sw0rd";
+//              String message = repeatString("" , 1);
 //              String encryptMessage = nema.encrypt(message);
-//              String decryptMessage = nema.decrypt(encryptMessage);
+//              String cipher = Nema.Functions.hexToLetters(encryptMessage);
+////              String cipher = Nema.Functions.lettersToHex(cipher);
+//              String decryptMessage = nema.decrypt(Nema.Functions.lettersToHex(cipher , true));
+////              String decryptMessage = nema.decrypt(encryptMessage);
 //              System.out.println(message);
 //              System.out.println(encryptMessage);
 //              System.out.println(decryptMessage);
+//              System.out.println(cipher);
+//              System.out.println(message.equals(decryptMessage) ? "DONE" : "ERROR");
+// 1. Repetitive text (what zlib is designed for) — should be ~95%+
+              testCompress(repeatString("mohamed" , 10_000));
 
-              testCompress(repeatString("Top Secret To Be Shown" , 1));
+// 2. Real English prose, longer
+              testCompress(repeatString(
+                      "The quick brown fox jumps over the lazy dog. " , 1_000));
+
+// 3. Long zero runs
+              testCompress(repeatString("\u0000" , 100_000));
+
+// 4. Big random-ish but low-entropy text
+              StringBuilder sb = new StringBuilder();
+              for ( int i = 0 ; i < 100_000 ; i++ ) {
+                     sb.append((char) ('a' + (i % 26)));
+              }
+              testCompress(sb.toString());
        }
 
 
@@ -43,11 +62,11 @@ public class Test implements Compressable {
 
 
        static String repeatString(String str , int length) {
-              String result = "";
+              StringBuilder result = new StringBuilder();
               for ( int i = 0 ; i < length ; i++ ) {
-                     result += str;
+                     result.append(str);
               }
-              return result;
+              return result.toString();
        }
 
 

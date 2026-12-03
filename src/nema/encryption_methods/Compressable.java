@@ -22,16 +22,19 @@ public interface Compressable {
                      return null;
               }
               Deflater d = new Deflater(Deflater.DEFAULT_COMPRESSION);
-              d.setInput(message);
-              d.finish();
-              ByteArrayOutputStream out = new ByteArrayOutputStream(message.length);
-              byte[] buf = new byte[4096];
-              while ( !d.finished() ) {
-                     int n = d.deflate(buf);
-                     out.write(buf , 0 , n);
+              try {
+                     d.setInput(message);
+                     d.finish();
+                     ByteArrayOutputStream out = new ByteArrayOutputStream(message.length + 64);
+                     byte[] buf = new byte[4096];
+                     while ( !d.finished() ) {
+                            int n = d.deflate(buf);
+                            out.write(buf , 0 , n);
+                     }
+                     return out.toByteArray();
+              } finally {
+                     d.end();
               }
-              d.end();
-              return out.toByteArray();
        }
 
 
@@ -42,7 +45,7 @@ public interface Compressable {
 
         @return the original bytes
 
-        @throws IllegalArgumentException if the stream is corrupt
+        @throws IllegalArgumentException if the stream is truncated, corrupt, or requires a preset dictionary
         */
        default byte[] decompress(byte[] compressedMessage) {
               if ( compressedMessage == null ) {
@@ -55,8 +58,16 @@ public interface Compressable {
               try {
                      while ( !inf.finished() ) {
                             int n = inf.inflate(buf);
-                            if ( n == 0 && inf.needsInput() ) {
-                                   break;
+                            if ( n == 0 ) {
+                                   if ( inf.needsInput() ) {
+                                          // Input exhausted but stream not finished → truncated
+                                          throw new IllegalArgumentException("truncated zlib stream");
+                                   }
+                                   if ( inf.needsDictionary() ) {
+                                          throw new IllegalArgumentException("zlib needs preset dictionary");
+                                   }
+                                   // No progress and no reason given → treat as corrupt to avoid a hang
+                                   throw new IllegalArgumentException("zlib stalled with no progress");
                             }
                             out.write(buf , 0 , n);
                      }

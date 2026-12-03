@@ -10,7 +10,7 @@ public interface Encryptable {
     /** Bits per byte. */
     int BYTE_SIZE = 8;
     /** Default key length in hex digits. */
-    int KEY_SIZE = 12;
+    int KEY_SIZE = 32;
 
     byte[] encrypt(byte[] message);
     byte[] decrypt(byte[] hexMessage);

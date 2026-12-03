@@ -118,7 +118,7 @@ public class Nema {
               return generateKey(Encryptable.KEY_SIZE);
        }
 
-       static class Encryption {
+       public static class Encryption {
 
               private static byte[] mergeKeys(byte[] key1 , byte[] key2) {
                      return new XorEncryption(key1).encrypt(key2);
@@ -134,12 +134,12 @@ public class Nema {
               }
 
 
-              static int getFunctionsCount() {
+              public static int getFunctionsCount() {
                      return NemaMethodsProvider.getProvidingMap().size();
               }
 
 
-              static Providable addEncryptionMethod(Providable p) {
+              public static Providable addEncryptionMethod(Providable p) {
                      return NemaMethodsProvider.addEncryptionMethod(p);
               }
 
