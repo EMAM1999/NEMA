@@ -52,10 +52,11 @@ public interface Compressable {
                      return null;
               }
               Inflater inf = new Inflater();
-              inf.setInput(compressedMessage);
-              ByteArrayOutputStream out = new ByteArrayOutputStream(compressedMessage.length * 2);
-              byte[] buf = new byte[4096];
+
               try {
+                     inf.setInput(compressedMessage);
+                     ByteArrayOutputStream out = new ByteArrayOutputStream(compressedMessage.length * 2);
+                     byte[] buf = new byte[4096];
                      while ( !inf.finished() ) {
                             int n = inf.inflate(buf);
                             if ( n == 0 ) {
@@ -71,12 +72,12 @@ public interface Compressable {
                             }
                             out.write(buf , 0 , n);
                      }
+                     return out.toByteArray();
               } catch ( java.util.zip.DataFormatException e ) {
                      throw new IllegalArgumentException("corrupt compressed stream" , e);
               } finally {
                      inf.end();
               }
-              return out.toByteArray();
        }
 
 }
