@@ -113,7 +113,7 @@ public class ConcatenationEncryption implements Encryptable {
               System.out.println(getClass().getName());
               String hexMessage = Nema.Functions.bytesToHex(message);
 
-              checkValidation(hexMessage);
+//              checkValidation(hexMessage);
               String encryptedMessage = "";
               // seperate the message into two strings
               String firstHalf = hexMessage.substring(0 , hexMessage.length() / 2);

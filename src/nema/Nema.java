@@ -36,16 +36,16 @@ public class Nema {
        }
 
 
-       public String encrypt(String hexMessage) {
-              byte[] message = Functions.hexToBytes(hexMessage);
+       public String encrypt(String str) {
+              byte[] message = Functions.stringToBytes(str);
               byte[] encryptedMessage = encryption.encrypt(message);
-              return Functions.bytesToHex(encryptedMessage);
+              return Functions.bytesToString(encryptedMessage);
        }
 
 
        public String decrypt(String hexMessage) {
               byte[] message = Functions.hexToBytes(hexMessage);
-              byte[] decryptedMessage =encryption.decrypt(message);
+              byte[] decryptedMessage = encryption.decrypt(message);
               return Functions.bytesToHex(decryptedMessage);
        }
 
@@ -161,7 +161,7 @@ public class Nema {
               }
 
 
-              static String lettersToHex(String str , boolean fillZeros) {
+              public static String lettersToHex(String str , boolean fillZeros) {
                      String hex = "";
                      for ( int i = 0 ; i < str.length() ; i++ ) {
                             int c = str.charAt(i);
@@ -176,7 +176,7 @@ public class Nema {
               }
 
 
-              static String hexToLetters(String hex) {
+              public static String hexToLetters(String hex) {
                      String str = "";
                      while ( hex.length() > 0 ) {
                             int minLength = Math.min(Encryptable.LETTER_SIZE , hex.length());
@@ -190,7 +190,7 @@ public class Nema {
               }
 
 
-              static String hexToBin(String hexString , boolean fillZeros) {
+              public static String hexToBin(String hexString , boolean fillZeros) {
                      String binary = "";
 
                      for ( int i = 0 ; i < hexString.length() ; i++ ) {
@@ -206,7 +206,7 @@ public class Nema {
               }
 
 
-              static String binToHex(String binString) {
+              public static String binToHex(String binString) {
                      binString = zeroFill(binString , (int) (Math.ceil(binString.length() / 4)) * 4);
 
                      String hex = "";
@@ -218,17 +218,17 @@ public class Nema {
               }
 
 
-              static String lettersToBin(String letters) {
+              public static String lettersToBin(String letters) {
                      return hexToBin(lettersToHex(letters , true) , true);
               }
 
 
-              static String binToLetters(String binString) {
+              public static String binToLetters(String binString) {
                      return hexToLetters(binToHex(binString));
               }
 
 
-              static String partString(String str , int partLength , int partIndex) {
+              public static String partString(String str , int partLength , int partIndex) {
                      int start = partIndex * partLength;
                      int end = start + partLength;
                      if ( start > str.length() ) {
@@ -249,12 +249,12 @@ public class Nema {
               }
 
 
-              static int getHexLength(String hexString) {
+              public static int getHexLength(String hexString) {
                      return hexString.length();
               }
 
 
-              static int getBinaryLength(String hexString) {
+              public static int getBinaryLength(String hexString) {
                      return hexString.length() * 4;
               }
 

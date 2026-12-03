@@ -32,10 +32,11 @@ public class MatrixInverseEncryption implements Encryptable {
 
 
        @Override
-       public byte[] encrypt(byte[] hexMessage) {
+       public byte[] encrypt(byte[] message) {
               System.out.println(getClass().getName());
-              checkValidation(hexMessage);
+              String hexMessage = Nema.Functions.bytesToHex(message);
 
+//              checkValidation(hexMessage);
               String encryptedMessage = "";
 
               for ( int i = 0 ; i < hexMessage.length() ; i++ ) {
@@ -46,7 +47,8 @@ public class MatrixInverseEncryption implements Encryptable {
                      String inversedHex = Integer.toHexString(Integer.parseInt(binary , 2));
                      encryptedMessage += inversedHex;
               }
-              return encryptedMessage;
+
+              return Nema.Functions.hexToBytes(encryptedMessage);
        }
 
 

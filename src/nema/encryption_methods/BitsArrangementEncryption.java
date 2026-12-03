@@ -1,5 +1,6 @@
 package nema.encryption_methods;
 
+import java.util.Arrays;
 import nema.Encryptable;
 
 /**
@@ -34,6 +35,7 @@ public class BitsArrangementEncryption implements Encryptable {
 
 
           private byte[] randomizeTheBits(byte[] input , int... nums) {
+                 System.out.println(Arrays.asList(input));
                     byte[] result = new byte[input.length];
                     for ( int i = 0 ; i < input.length ; i++ ) {
                               byte numByte = input[i];

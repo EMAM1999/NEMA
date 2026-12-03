@@ -1,6 +1,7 @@
 package nema.encryption_methods;
 
 
+import java.util.Arrays;
 import nema.Encryptable;
 import nema.Nema.Functions;
 
@@ -14,9 +15,9 @@ public class XorEncryption implements Encryptable {
     private static XorEncryption instance;
 
     public static XorEncryption getInstance(byte[] key) {
-//        if (instance == null || !Arrays.equals(instance.key, key)) {
-//            instance = new XorEncryption(key);
-//        }
+        if (instance == null || !Arrays.equals(instance.key, key)) {
+            instance = new XorEncryption(key);
+        }
         return instance;
     }
 

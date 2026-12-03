@@ -14,10 +14,10 @@ public interface Encryptable {
 
     public abstract byte[] decrypt(byte[] hexMessage);
 
-    default void checkValidation(String hexMessage) {
-        if (hexMessage.replaceAll("[0-9a-fA-F]+", "").length() > 0) {
-            throw new HexFormatError();
-        }
-    }
+//    default void checkValidation(String hexMessage) {
+//        if (hexMessage.replaceAll("[0-9a-fA-F]+", "").length() > 0) {
+//            throw new HexFormatError();
+//        }
+//    }
 
 }
