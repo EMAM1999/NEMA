@@ -1,6 +1,5 @@
 package nema.encryption_methods;
 
-import java.util.Arrays;
 import nema.Encryptable;
 
 /**
@@ -9,44 +8,50 @@ import nema.Encryptable;
  */
 public class BitsArrangementEncryption implements Encryptable {
 
-          private static BitsArrangementEncryption instance;
+       private static BitsArrangementEncryption instance;
 
 
-          public static BitsArrangementEncryption getInstance() {
-                    if ( instance == null ) {
-                              instance = new BitsArrangementEncryption();
-                    }
-                    return instance;
-          }
+       public static BitsArrangementEncryption getInstance() {
+              if ( instance == null ) {
+                     instance = new BitsArrangementEncryption();
+              }
+              return instance;
+       }
 
 
-          @Override
-          public byte[] decrypt(byte[] hexMessage) {
-                    System.out.println(getClass().getName());
-                    return randomizeTheBits(hexMessage , 3 , 1 , 0 , 2 , 7 , 5 , 4 , 6);
-          }
+       /**
+        Applies a fixed 8-bit permutation to every byte of the input.
+        Bit 7 of the output comes from bit (7 - perm[0]) of the input, etc.
+
+        @param input the bytes to permute
+        @param perm an array of 8 distinct indices 0..7; perm[i] is the source
+        bit index (0 = LSB, 7 = MSB) for output bit (7 - i)
+
+        @return a new array with each byte permuted; input is not modified
+        */
+       private static byte[] permuteBits(byte[] input , int[] perm) {
+              byte[] result = new byte[input.length];
+              for ( int i = 0 ; i < input.length ; i++ ) {
+                     int b = input[i] & 0xFF;
+                     int r = 0;
+                     for ( int out = 0 ; out < 8 ; out++ ) {
+                            r |= ((b >> perm[out]) & 1) << out;
+                     }
+                     result[i] = (byte) r;
+              }
+              return result;
+       }
 
 
-          @Override
-          public byte[] encrypt(byte[] message) {
-                    System.out.println(getClass().getName());
-                    return randomizeTheBits(message , 2 , 1 , 3 , 0 , 6 , 5 , 7 , 4);
-          }
+       @Override
+       public byte[] encrypt(byte[] message) {
+              return permuteBits(message , new int[] { 0 , 2 , 3 , 1 , 4 , 7 , 5 , 6 });
+       }
 
 
-          private byte[] randomizeTheBits(byte[] input , int... nums) {
-                 System.out.println(Arrays.asList(input));
-                    byte[] result = new byte[input.length];
-                    for ( int i = 0 ; i < input.length ; i++ ) {
-                              byte numByte = input[i];
-                              String temp = Integer.toBinaryString(numByte);
-                              String numStr = "";
-                              for ( int num : nums ) {
-                                        numStr += temp.charAt(num);
-                              }
-                              result[i] = (byte) Integer.parseInt(numStr , 2);
-                    }
-                    return result;
-          }
+       @Override
+       public byte[] decrypt(byte[] hexMessage) {
+              return permuteBits(hexMessage , new int[] { 0 , 3 , 1 , 2 , 4 , 6 , 7 , 5 }); // inverse
+       }
 
 }
