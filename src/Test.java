@@ -1,8 +1,7 @@
 
 // import nema.Nema;
-import java.nio.charset.StandardCharsets;
+import nema.Block;
 import nema.Nema;
-import static nema.Nema.Functions.*;
 import nema.encryption_methods.Compressable;
 
 /**
@@ -12,19 +11,17 @@ import nema.encryption_methods.Compressable;
 public class Test implements Compressable {
 
        public static void main(String[] args) {
-              byte[] k1 = Nema.generateFunctionsKey().getBytes(StandardCharsets.UTF_8);
-              byte[] k2 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
-              byte[] k3 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
-              byte[] k4 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
+              byte[] k1 = Nema.generateFunctionsKey().getBytes();
+              byte[] k2 = Nema.generateKey().getBytes();
+              byte[] k3 = Nema.generateKey().getBytes();
+              byte[] k4 = Nema.generateKey().getBytes();
               Nema nema = new Nema(true , k1 , k2 , k3 , k4);
               String message = repeatString("" , 1);
-              String encryptMessage = nema.encrypt(message);
-              String cipher = Nema.Functions.hexToLetters(encryptMessage);
+              String cipher = nema.encrypt(new Block(message)).getStr();
 //              String cipher = Nema.Functions.lettersToHex(cipher);
-              String decryptMessage = nema.decrypt(Nema.Functions.lettersToHex(cipher , true));
+              Block decryptMessage = nema.decrypt(new Block(cipher));
 //              String decryptMessage = nema.decrypt(encryptMessage);
               System.out.println(message);
-              System.out.println(encryptMessage);
               System.out.println(decryptMessage);
               System.out.println(cipher);
               System.out.println(message.equals(decryptMessage) ? "DONE" : "ERROR");
@@ -53,12 +50,12 @@ public class Test implements Compressable {
               float bytesSize, compressSize;
 
               System.out.println("Message length = " + m1.length());
-              array = stringToBytes(m1);
+              array = Block.stringToBytes(m1);
               System.out.println("Bytes length = " + (bytesSize = array.length));
               array = new Test().compress(array);
               System.out.println("Compress length = " + (compressSize = array.length));
               System.out.println("Compress rate = " + ((1 - (compressSize / bytesSize)) * 100) + "%");
-              m2 = bytesToString(new Test().decompress(array));
+              m2 = Block.bytesToString(new Test().decompress(array));
               System.out.println(m1.equals(m2) ? "DONE" : "ERROR");
        }
 

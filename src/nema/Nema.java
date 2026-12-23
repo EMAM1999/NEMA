@@ -44,10 +44,10 @@ public class Nema {
 
         @return hex-encoded ciphertext
         */
-       public String encrypt(String str) {
-              byte[] message = str.getBytes(StandardCharsets.UTF_8);
+       public Block encrypt(Block str) {
+              byte[] message = str.getBytes();
               byte[] encrypted = encryption.encrypt(message);
-              return Functions.bytesToHex(encrypted);
+              return new Block(encrypted);
        }
 
 
@@ -58,14 +58,14 @@ public class Nema {
 
         @return plaintext
         */
-       public String decrypt(String hexMessage) {
-              byte[] message = Functions.hexToBytes(hexMessage);
+       public Block decrypt(Block hexMessage) {
+              byte[] message = hexMessage.getBytes();
               byte[] decrypted = encryption.decrypt(message);
-              return new String(decrypted , StandardCharsets.UTF_8);
+              return new Block(decrypted);
        }
 
 
-       public static String generateFunctionsKey() {
+       public static Block generateFunctionsKey() {
               return generateKey(getEncryptionLayersCount() , Encryption.getFunctionsCount());
        }
 
@@ -100,21 +100,21 @@ public class Nema {
 
         @return lowercase hex string
         */
-       private static String generateKey(int length , int base) {
+       private static Block generateKey(int length , int base) {
               StringBuilder sb = new StringBuilder(length);
               for ( int i = 0 ; i < length ; i++ ) {
                      sb.append(generateLetter(base));
               }
-              return sb.toString();
+              return new Block(sb.toString());
        }
 
 
-       private static String generateKey(int length) {
+       private static Block generateKey(int length) {
               return generateKey(length , 16);
        }
 
 
-       public static String generateKey() {
+       public static Block generateKey() {
               return generateKey(Encryptable.KEY_SIZE);
        }
 
