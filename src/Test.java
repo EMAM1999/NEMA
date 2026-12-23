@@ -17,7 +17,7 @@ public class Test implements Compressable {
               byte[] k4 = Nema.generateKey().getBytes();
               Nema nema = new Nema(true , k1 , k2 , k3 , k4);
               String message = repeatString("" , 1);
-              String cipher = nema.encrypt(new Block(message)).getStr();
+              String cipher = nema.encrypt(new Block(message)).getLetters();
 //              String cipher = Nema.Functions.lettersToHex(cipher);
               Block decryptMessage = nema.decrypt(new Block(cipher));
 //              String decryptMessage = nema.decrypt(encryptMessage);
@@ -50,12 +50,12 @@ public class Test implements Compressable {
               float bytesSize, compressSize;
 
               System.out.println("Message length = " + m1.length());
-              array = Block.stringToBytes(m1);
+              array = Block.lettersToBytes(m1);
               System.out.println("Bytes length = " + (bytesSize = array.length));
               array = new Test().compress(array);
               System.out.println("Compress length = " + (compressSize = array.length));
               System.out.println("Compress rate = " + ((1 - (compressSize / bytesSize)) * 100) + "%");
-              m2 = Block.bytesToString(new Test().decompress(array));
+              m2 = Block.bytesToLetters(new Test().decompress(array));
               System.out.println(m1.equals(m2) ? "DONE" : "ERROR");
        }
 

@@ -1,5 +1,6 @@
 
 import java.nio.charset.StandardCharsets;
+import nema.Block;
 import nema.Nema;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -42,10 +43,10 @@ public class NEMATest {
         */
        private static void assertRoundTrip(String message , boolean compress) {
               Nema nema = new Nema(compress , FUNCTION_KEY , KEY);
-              String cipher = nema.encrypt(message);
-              String plain = nema.decrypt(cipher);
+              Block cipher = nema.encrypt(new Block(message));
+              Block plain = nema.decrypt(cipher);
               if ( !message.isEmpty() ) {
-                     assertNotEquals("ciphertext must differ from plaintext" , message , cipher);
+                     assertNotEquals("ciphertext must differ from plaintext" , message , cipher.getLetters());
               }
               assertEquals("round-trip failed for compress=" + compress
                       + " message=[" + message + "] cipher=[" + cipher + "]" ,
@@ -112,12 +113,12 @@ public class NEMATest {
         */
        @Test
        public void testGeneratedKeys() {
-              String fk = Nema.generateFunctionsKey();
-              String k = Nema.generateKey();
+              Block fk = Nema.generateFunctionsKey();
+              Block k = Nema.generateKey();
               System.out.println("fk=" + fk + " k=" + k);
               Nema nema = new Nema(fk , k);
               String message = "generated-key round trip";
-              assertEquals(message , nema.decrypt(nema.encrypt(message)));
+              assertEquals(message , nema.decrypt(nema.encrypt(new Block(message))).getLetters());
        }
 
 }

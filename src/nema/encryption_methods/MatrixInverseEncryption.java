@@ -1,7 +1,7 @@
 package nema.encryption_methods;
 
+import nema.Block;
 import nema.Encryptable;
-import nema.Nema;
 
 /**
  @author EMAM
@@ -17,21 +17,20 @@ public class MatrixInverseEncryption implements Encryptable {
 
        @Override
        public byte[] encrypt(byte[] message) {
-              String hexMessage = Nema.Functions.bytesToHex(message);
+              String hexMessage = Block.bytesToHex(message);
 
 //              checkValidation(hexMessage);
               String encryptedMessage = "";
 
               for ( int i = 0 ; i < hexMessage.length() ; i++ ) {
-                     String binary = Integer.toBinaryString(Integer.parseInt(hexMessage.charAt(i) + "" , 16));
-                     binary = Nema.Functions.zeroFill(binary , 4);
+                     String binary = Block.hexToBin(hexMessage.charAt(i) + "");
                      binary = inverseChars(binary);
 
                      String inversedHex = Integer.toHexString(Integer.parseInt(binary , 2));
                      encryptedMessage += inversedHex;
               }
 
-              return Nema.Functions.hexToBytes(encryptedMessage);
+              return Block.hexToBytes(encryptedMessage);
        }
 
 

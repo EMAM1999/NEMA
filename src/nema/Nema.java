@@ -5,7 +5,6 @@
  */
 package nema;
 
-import java.nio.charset.StandardCharsets;
 import nema.encryption_methods.XorEncryption;
 
 /**
@@ -22,8 +21,8 @@ public class Nema {
        private final NemaEncryption encryption;
 
 
-       public Nema(String functionKey , String key) {
-              this(false , functionKey.getBytes(StandardCharsets.UTF_8) , key.getBytes(StandardCharsets.UTF_8));
+       public Nema(Block functionKey , Block key) {
+              this(false , functionKey.getBytes() , key.getBytes());
        }
 
 
@@ -157,26 +156,24 @@ public class Nema {
 
                @throws IllegalArgumentException if length is odd or contains non-hex chars
                */
-              public static byte[] hexToBytes(String str) {
-                     if ( str == null ) {
-                            return null;
-                     }
-                     if ( (str.length() & 1) != 0 ) {
-                            throw new IllegalArgumentException("hex length must be even: " + str.length());
-                     }
-                     byte[] out = new byte[str.length() / 2];
-                     for ( int i = 0 ; i < out.length ; i++ ) {
-                            int hi = Character.digit(str.charAt(2 * i) , 16);
-                            int lo = Character.digit(str.charAt(2 * i + 1) , 16);
-                            if ( hi < 0 || lo < 0 ) {
-                                   throw new IllegalArgumentException("non-hex char in: " + str);
-                            }
-                            out[i] = (byte) ((hi << 4) | lo);
-                     }
-                     return out;
-              }
-
-
+//              public static byte[] hexToBytes(String str) {
+//                     if ( str == null ) {
+//                            return null;
+//                     }
+//                     if ( (str.length() & 1) != 0 ) {
+//                            throw new IllegalArgumentException("hex length must be even: " + str.length());
+//                     }
+//                     byte[] out = new byte[str.length() / 2];
+//                     for ( int i = 0 ; i < out.length ; i++ ) {
+//                            int hi = Character.digit(str.charAt(2 * i) , 16);
+//                            int lo = Character.digit(str.charAt(2 * i + 1) , 16);
+//                            if ( hi < 0 || lo < 0 ) {
+//                                   throw new IllegalArgumentException("non-hex char in: " + str);
+//                            }
+//                            out[i] = (byte) ((hi << 4) | lo);
+//                     }
+//                     return out;
+//              }
               /**
                Converts bytes to a lowercase hex string, two hex digits per byte.
 
@@ -230,73 +227,6 @@ public class Nema {
               }
 
 
-              public static String lettersToHex(String str , boolean fillZeros) {
-                     String hex = "";
-                     for ( int i = 0 ; i < str.length() ; i++ ) {
-                            int c = str.charAt(i);
-                            String hexPart = Integer.toHexString(c);
-                            if ( fillZeros ) {
-                                   hex += zeroFill(hexPart , Encryptable.LETTER_SIZE);
-                            } else {
-                                   hex += hexPart;
-                            }
-                     }
-                     return hex;
-              }
-
-
-              public static String hexToLetters(String hex) {
-                     String str = "";
-                     while ( hex.length() > 0 ) {
-                            int minLength = Math.min(Encryptable.LETTER_SIZE , hex.length());
-                            String hexPart = hex.substring(hex.length() - minLength);
-                            char c = (char) Integer.parseInt(hexPart , 16);
-                            str = c + str;
-                            hex = hex.substring(0 , hex.length() - minLength);
-                     }
-
-                     return str;
-              }
-
-
-              public static String hexToBin(String hexString , boolean fillZeros) {
-                     String binary = "";
-
-                     for ( int i = 0 ; i < hexString.length() ; i++ ) {
-                            int dec = Integer.parseInt(hexString.charAt(i) + "" , 16);
-                            String bin = Integer.toBinaryString(dec);
-                            if ( fillZeros ) {
-                                   binary += zeroFill(bin , 4);
-                            } else {
-                                   binary += bin;
-                            }
-                     }
-                     return binary;
-              }
-
-
-              public static String binToHex(String binString) {
-                     binString = zeroFill(binString , (int) (Math.ceil(binString.length() / 4)) * 4);
-
-                     String hex = "";
-                     for ( int i = 0 ; i < binString.length() ; i += 4 ) {
-                            int dec = Integer.parseInt(binString.substring(i , i + 4) , 2);
-                            hex += Integer.toHexString(dec);
-                     }
-                     return hex;
-              }
-
-
-              public static String lettersToBin(String letters) {
-                     return hexToBin(lettersToHex(letters , true) , true);
-              }
-
-
-              public static String binToLetters(String binString) {
-                     return hexToLetters(binToHex(binString));
-              }
-
-
               public static String partString(String str , int partLength , int partIndex) {
                      int start = partIndex * partLength;
                      int end = start + partLength;
@@ -311,21 +241,7 @@ public class Nema {
               }
 
 
-              public static String zeroFill(String str , int size) {
-                     return str.length() < size
-                             ? String.format("%0" + (size - str.length()) + "d%s" , 0 , str)
-                             : str;
-              }
-
-
-              public static int getHexLength(String hexString) {
-                     return hexString.length();
-              }
-
-
-              public static int getBinaryLength(String hexString) {
-                     return hexString.length() * 4;
-              }
+            
 
        }
 

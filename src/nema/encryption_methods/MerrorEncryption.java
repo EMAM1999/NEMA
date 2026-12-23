@@ -1,7 +1,7 @@
 package nema.encryption_methods;
 
+import nema.Block;
 import nema.Encryptable;
-import nema.Nema;
 
 /**
  @author EMAM
@@ -28,7 +28,7 @@ public class MerrorEncryption implements Encryptable {
 
        @Override
        public byte[] encrypt(byte[] message) {
-              String hexMessage = Nema.Functions.bytesToHex(message);
+              String hexMessage = Block.bytesToHex(message);
 
 //        checkValidation(hexMessage);
               String encryptedMessage = "";
@@ -39,7 +39,7 @@ public class MerrorEncryption implements Encryptable {
               }
               encryptedMessage += merror(hexMessage);
               // int len = Math.min(hexMessage.length() , this.bitsNo);
-              return Nema.Functions.hexToBytes(encryptedMessage);
+              return Block.hexToBytes(encryptedMessage);
        }
 
 

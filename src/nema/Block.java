@@ -12,7 +12,7 @@ import java.util.Arrays;
  Immutable-ish value holder that keeps three synchronized representations
  of the same data:
  <ul>
- <li>{@code str} – the text form (UTF-8)</li>
+ <li>{@code letters} – the text form (UTF-8)</li>
  <li>{@code bytes} – the raw byte form</li>
  <li>{@code hex} – the lowercase hexadecimal form of {@code bytes}</li>
  </ul>
@@ -26,8 +26,8 @@ import java.util.Arrays;
 public final class Block {
 
        /** Text representation (UTF-8). */
-       private String str;
-       /** Raw byte representation of {@link #str}. */
+       private String letters;
+       /** *  Raw byte representation of {@link #letters}. */
        private byte[] bytes;
        /** Lowercase hexadecimal representation of {@link #bytes}. */
        private String hex;
@@ -53,17 +53,6 @@ public final class Block {
        }
 
 
-       public static byte[] stringToBytes(String str) {
-              if ( str == null ) {
-                     return null;
-              }
-              if ( str.isEmpty() ) {
-                     return new byte[0];
-              }
-              return Block.hexToBytes(Block.stringToHex(str));
-       }
-
-
        /**
         Returns a defensive copy of the raw bytes.
 
@@ -75,13 +64,13 @@ public final class Block {
 
 
        /**
-        Sets the block from raw bytes and refreshes {@code str} and {@code hex}.
+        Sets the block from raw bytes and refreshes {@code letters} and {@code hex}.
 
         @param arr the bytes; must not be {@code null}
         */
        public void setBytes(byte[] arr) {
               this.bytes = Arrays.copyOf(arr , arr.length);
-              this.str = bytesToString(this.bytes);
+              this.letters = bytesToLetters(this.bytes);
               this.hex = bytesToHex(this.bytes);
        }
 
@@ -98,7 +87,7 @@ public final class Block {
 
        /**
         Sets the block from a hexadecimal string and refreshes {@code bytes}
-        and {@code str}.
+        and {@code letters}.
 
         @param hex the hex string (even length, hex digits only)
 
@@ -107,7 +96,7 @@ public final class Block {
        public void setHex(String hex) {
               this.hex = hex;
               this.bytes = hexToBytes(this.hex);
-              this.str = bytesToString(this.bytes);
+              this.letters = bytesToLetters(this.bytes);
        }
 
 
@@ -116,8 +105,8 @@ public final class Block {
 
         @return the text string
         */
-       public String getStr() {
-              return this.str;
+       public String getLetters() {
+              return this.letters;
        }
 
 
@@ -128,7 +117,7 @@ public final class Block {
         @param str the text; must not be {@code null}
         */
        public void setStr(String str) {
-              this.str = str;
+              this.letters = str;
               this.bytes = hexToBytes(str);
               this.hex = bytesToHex(this.bytes);
        }
@@ -200,11 +189,22 @@ public final class Block {
 
         @return the decoded text, or {@code null} if {@code nums} is {@code null}
         */
-       public static String bytesToString(byte[] nums) {
+       public static String bytesToLetters(byte[] nums) {
               if ( nums == null ) {
                      return null;
               }
+              if ( nums.length == 0 ) {
+                     return "";
+              }
               return new String(nums , StandardCharsets.UTF_8);
+       }
+
+
+       public static String hexToLetters(String hex) {
+              if ( hex == null ) {
+                     return null;
+              }
+              return bytesToLetters(hexToBytes(hex));
        }
 
 
@@ -213,13 +213,69 @@ public final class Block {
 
         @param str the text; may be {@code null}
 
-        @return the hex string, or {@code null} if {@code str} is {@code null}
+        @return the hex string, or {@code null} if {@code letters} is {@code null}
         */
-       public static String stringToHex(String str) {
+       public static String lettersToHex(String str) {
               if ( str == null ) {
                      return null;
               }
               return bytesToHex(str.getBytes(StandardCharsets.UTF_8));
+       }
+
+
+       public static byte[] lettersToBytes(String str) {
+              if ( str == null ) {
+                     return null;
+              }
+              if ( str.isEmpty() ) {
+                     return new byte[0];
+              }
+              return Block.hexToBytes(Block.lettersToHex(str));
+       }
+
+
+       public static String hexToBin(String hexString) {
+              String binary = "";
+              boolean fillZeros = true;
+              for ( int i = 0 ; i < hexString.length() ; i++ ) {
+                     int dec = Integer.parseInt(hexString.charAt(i) + "" , 16);
+                     String bin = Integer.toBinaryString(dec);
+                     if ( fillZeros ) {
+                            binary += zeroFill(bin , 4);
+                     } else {
+                            binary += bin;
+                     }
+              }
+              return binary;
+       }
+
+
+       public static String binToHex(String binString) {
+              binString = zeroFill(binString , (int) (Math.ceil(binString.length() / 4)) * 4);
+
+              String hex = "";
+              for ( int i = 0 ; i < binString.length() ; i += 4 ) {
+                     int dec = Integer.parseInt(binString.substring(i , i + 4) , 2);
+                     hex += Integer.toHexString(dec);
+              }
+              return hex;
+       }
+
+
+       private static String zeroFill(String str , int size) {
+              return str.length() < size
+                      ? String.format("%0" + (size - str.length()) + "d%s" , 0 , str)
+                      : str;
+       }
+
+
+       public static String lettersToBin(String letters) {
+              return hexToBin(lettersToHex(letters));
+       }
+
+
+       public static String binToLetters(String binString) {
+              return hexToLetters(binToHex(binString));
        }
 
 }

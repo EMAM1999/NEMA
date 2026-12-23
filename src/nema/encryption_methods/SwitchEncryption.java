@@ -1,7 +1,7 @@
 package nema.encryption_methods;
 
+import nema.Block;
 import nema.Encryptable;
-import nema.Nema;
 
 /**
  @author EMAM
@@ -31,7 +31,7 @@ public class SwitchEncryption implements Encryptable {
 
        @Override
        public byte[] encrypt(byte[] m) {
-              String message = Nema.Functions.bytesToHex(m);
+              String message = Block.bytesToHex(m);
 
               String encryptedMessage = "";
 
@@ -48,7 +48,7 @@ public class SwitchEncryption implements Encryptable {
                      message = message.substring(0 , message.length() - minLength);
               }
 
-              return Nema.Functions.hexToBytes(encryptedMessage);
+              return Block.hexToBytes(encryptedMessage);
        }
 
 

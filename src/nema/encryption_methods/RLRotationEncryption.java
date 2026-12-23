@@ -1,5 +1,6 @@
 package nema.encryption_methods;
 
+import nema.Block;
 import nema.Encryptable;
 import nema.Nema;
 
@@ -20,7 +21,7 @@ public class RLRotationEncryption implements Encryptable {
        public RLRotationEncryption(byte[] key) {
               boolean isRight = 0 == (key[0] >> 3 & 0b01); // k[1]
               int partSize = Math.max(MINIMUM_PART_SIZE , key[1]); // k[4:7]
-              int rotationTimes = Math.max(MINIMUM_ROTATION_TIMES ,key[2]); // k[8:11]
+              int rotationTimes = Math.max(MINIMUM_ROTATION_TIMES , key[2]); // k[8:11]
 
               this.partSize = partSize;
               this.rotationTimes = rotationTimes;
@@ -30,33 +31,33 @@ public class RLRotationEncryption implements Encryptable {
 
        @Override
        public byte[] decrypt(byte[] message) {
-              String hexMessage = Nema.Functions.bytesToHex(message);
+              String hexMessage = Block.bytesToHex(message);
 
 //              checkValidation(hexMessage);
-              String binMessage = Nema.Functions.hexToBin(hexMessage , true);
+              String binMessage = Block.hexToBin(hexMessage);
               String decryptedBinMessage = (isRight)
                       ? rotateLeft(binMessage , partSize , rotationTimes)
                       : rotateRight(binMessage , partSize , rotationTimes);
 
-              String decryptedHexMessage = Nema.Functions.binToHex(decryptedBinMessage);
+              String decryptedHexMessage = Block.binToHex(decryptedBinMessage);
 
-              return Nema.Functions.hexToBytes(decryptedHexMessage);
+              return Block.hexToBytes(decryptedHexMessage);
        }
 
 
        @Override
        public byte[] encrypt(byte[] message) {
-              String hexMessage = Nema.Functions.bytesToHex(message);
+              String hexMessage = Block.bytesToHex(message);
 
 //              checkValidation(hexMessage);
-              String binMessage = Nema.Functions.hexToBin(hexMessage , true);
+              String binMessage = Block.hexToBin(hexMessage);
               String encryptedBinMessage = (isRight)
                       ? rotateRight(binMessage , partSize , rotationTimes)
                       : rotateLeft(binMessage , partSize , rotationTimes);
 
-              String encryptedMessage = Nema.Functions.binToHex(encryptedBinMessage);
+              String encryptedMessage = Block.binToHex(encryptedBinMessage);
 
-              return Nema.Functions.hexToBytes(encryptedMessage);
+              return Block.hexToBytes(encryptedMessage);
        }
 
 
