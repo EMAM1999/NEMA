@@ -1,5 +1,7 @@
 
 // import nema.Nema;
+import java.nio.charset.StandardCharsets;
+import nema.Nema;
 import static nema.Nema.Functions.*;
 import nema.encryption_methods.Compressable;
 
@@ -10,22 +12,22 @@ import nema.encryption_methods.Compressable;
 public class Test implements Compressable {
 
        public static void main(String[] args) {
-//              byte[] k1 = Nema.generateFunctionsKey().getBytes(StandardCharsets.UTF_8);
-//              byte[] k2 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
-//              byte[] k3 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
-//              byte[] k4 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
-//              Nema nema = new Nema(true , k1 , k2 , k3 , k4);
-//              String message = repeatString("" , 1);
-//              String encryptMessage = nema.encrypt(message);
-//              String cipher = Nema.Functions.hexToLetters(encryptMessage);
-////              String cipher = Nema.Functions.lettersToHex(cipher);
-//              String decryptMessage = nema.decrypt(Nema.Functions.lettersToHex(cipher , true));
-////              String decryptMessage = nema.decrypt(encryptMessage);
-//              System.out.println(message);
-//              System.out.println(encryptMessage);
-//              System.out.println(decryptMessage);
-//              System.out.println(cipher);
-//              System.out.println(message.equals(decryptMessage) ? "DONE" : "ERROR");
+              byte[] k1 = Nema.generateFunctionsKey().getBytes(StandardCharsets.UTF_8);
+              byte[] k2 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
+              byte[] k3 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
+              byte[] k4 = Nema.generateKey().getBytes(StandardCharsets.UTF_8);
+              Nema nema = new Nema(true , k1 , k2 , k3 , k4);
+              String message = repeatString("" , 1);
+              String encryptMessage = nema.encrypt(message);
+              String cipher = Nema.Functions.hexToLetters(encryptMessage);
+//              String cipher = Nema.Functions.lettersToHex(cipher);
+              String decryptMessage = nema.decrypt(Nema.Functions.lettersToHex(cipher , true));
+//              String decryptMessage = nema.decrypt(encryptMessage);
+              System.out.println(message);
+              System.out.println(encryptMessage);
+              System.out.println(decryptMessage);
+              System.out.println(cipher);
+              System.out.println(message.equals(decryptMessage) ? "DONE" : "ERROR");
 // 1. Repetitive text (what zlib is designed for) — should be ~95%+
               testCompress(repeatString("mohamed" , 10_000));
 
