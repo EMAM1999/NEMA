@@ -397,3 +397,9 @@ Layer ideas are drawn from classical pencil-and-paper transformations
 (XOR, bit permutation, rotation, reversal, substitution). NEMA is a
 teaching project; the interesting part is the composition, not any single
 step.
+
+
+# Comming
+# Import in your project
+
+### check `How to` section [here](https://jitpack.io/#emam1999/NEMA)
